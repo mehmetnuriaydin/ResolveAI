@@ -35,13 +35,28 @@
 - Sayfa erişim rolleri (allowed roles) araçla ayarlanamaz → kullanıcı Studio Pro'da ayarlar. Butondan, menüden veya URL'den açılan rolsüz sayfa hata verir.
 - Sayfa aracı sayfayı klasöre koyamaz (sayfalar modül kökünde oluşur) → kullanıcıya hangi klasöre taşıyacağını söyle.
 - Microflow erişim rolleri (allowedModuleRoles) araçla ayarlanabilir.
+- Aynı çağrıda aynı listeye birden fazla öğe eklenince (microflow nesneleri, entity'ler, erişim kuralları, allowedModuleRoles) öğeler ters sırada kaydedilir → her eklemeden sonra indeksleri yeniden oku, `$id(...)` referanslarını varsayımla kurma.
+- Microflow, henüz var olmayan bir sayfayı (Show page) referans ederse oluşturulamaz → önce sayfaları, sonra microflow'u oluştur.
+- TextBox yalnızca String, sayı ve AutoNumber attribute'larına bağlanabilir; salt okunur da olsa enum ve tarih alanlarında kullanılamaz → enum için RadioButtonGroup veya Combobox, tarih için DatePicker kullan.
 
 ## Güvenlik modeli
 - Modül rolleri: Requester (User), Agent (Agent user role), Admin (Administrator).
 - Requester yalnızca Ticket_Requester = CurrentUser olan talepleri ve IsInternal = false yorumları görür.
-- Portal talebinde Ticket_Requester, microflow ile CurrentUser olarak atanmalı (henüz yapılmadı).
+- Portal talebinde Ticket_Requester, ACT_Ticket_CreateNew ile CurrentUser'ın Account'u olarak atanır.
+- Agent user role'ü User'ın modül rollerini de (Requester dahil) taşır. "Kullanıcı Requester mı?" kontrolü modül rolüyle yapılmaz; SUB_CurrentUser_IsAgent kullanılır (Agent veya Administrator user role'ü yoksa Requester).
+- Agent, diğer kullanıcıların System.User.Name ve UserRoles bilgisini okuyamaz. Bu yüzden:
+  - Kullanıcı adı gösterilecek yerlerde caption: FullName doluysa FullName, değilse Name.
+  - Yorum yazarı gibi kalıcı gösterimlerde ad, kaydedilirken metin olarak saklanır (TicketComment.AuthorName).
+  - Rol bazlı kullanıcı listeleri microflow veri kaynağıyla getirilir (DS_Account_Agents).
+- Demo kullanıcılar Administration.Account entity'siyle oluşturulmalı (System.User değil).
 
 ## Sıradaki işler
-- Portal talebi oluşturma microflow'u (Ticket_Requester = CurrentUser)
-- Sayfalar ve navigasyon (rol bazlı)
-- Demo kullanıcılarla rol testi
+Tamamlanan:
+- v0.1: domain model, güvenlik, talep akışı.
+- v0.2: talep detayı, yorumlar, iç notlar, WaitingForUser → InProgress, Agent'larla sınırlı Assignee.
+
+Sıradaki:
+- v0.3: bilgi bankası (makale yönetimi, Requester araması, talebe çözüm makalesi bağlama).
+- v0.4: kural tabanlı yönlendirme + basit SLA.
+- v0.5: dashboard + örnek veri.
+- v1.0: test, README ve demo.
