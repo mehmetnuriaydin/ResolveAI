@@ -22,10 +22,19 @@
   Örnek: TicketStatus'ta Name = NewTicket, Caption = "New".
 - Kategoriler silinmez, IsActive = false ile pasifleştirilir.
 
+## Klasör düzeni (TicketManagement)
+- Entity başına klasör: Ticket, Category (yeni entity'ler için de aynı kalıp).
+- Her entity klasörünün altında alt klasörler: Actions (ACT_ microflow'lar), Enum (o entity'nin enumeration'ları), Pages (sayfalar).
+  Örnek: Ticket/Actions/ACT_Ticket_Submit, Ticket/Enum/TicketStatus, Ticket/Pages/Ticket_AgentEdit.
+- Yeni öğeleri bu düzene göre oluştur; araç klasöre koyamıyorsa kullanıcıya hedef klasörü bildir.
+
 ## Bilinen MCP sınırları (Studio Pro 11.12.9)
 - Enumeration değerleri yeniden adlandırılamaz → kullanıcıdan Studio Pro'da yapmasını iste.
 - Aynı çağrıdaki birden fazla işlem gönderilen sırayla uygulanmayabilir → riskli işlemleri ayrı çağrılarda yap.
 - Module Security ve App Security belgelerine erişilemez → rol ve user role işlemleri kullanıcıya bırakılır.
+- Sayfa erişim rolleri (allowed roles) araçla ayarlanamaz → kullanıcı Studio Pro'da ayarlar. Butondan, menüden veya URL'den açılan rolsüz sayfa hata verir.
+- Sayfa aracı sayfayı klasöre koyamaz (sayfalar modül kökünde oluşur) → kullanıcıya hangi klasöre taşıyacağını söyle.
+- Microflow erişim rolleri (allowedModuleRoles) araçla ayarlanabilir.
 
 ## Güvenlik modeli
 - Modül rolleri: Requester (User), Agent (Agent user role), Admin (Administrator).
