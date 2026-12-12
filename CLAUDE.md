@@ -24,7 +24,7 @@
 
 ## Klasör düzeni (TicketManagement)
 - Entity başına klasör: Ticket, Category (yeni entity'ler için de aynı kalıp).
-- Her entity klasörünün altında alt klasörler: Actions (ACT_ microflow'lar), Enum (o entity'nin enumeration'ları), Pages (sayfalar).
+- Her entity klasörünün altında alt klasörler: Actions (ACT_ microflow'lar), Enum (o entity'nin enumeration'ları), Pages (sayfalar), Constants (modül sabitleri, örn. Ticket/Constants/SLA_HighHours).
   Örnek: Ticket/Actions/ACT_Ticket_Submit, Ticket/Enum/TicketStatus, Ticket/Pages/Ticket_AgentEdit.
 - Yeni öğeleri bu düzene göre oluştur; araç klasöre koyamıyorsa kullanıcıya hedef klasörü bildir.
 
@@ -55,8 +55,8 @@ Tamamlanan:
 - v0.1: domain model, güvenlik, talep akışı.
 - v0.2: talep detayı, yorumlar, iç notlar, WaitingForUser → InProgress, Agent'larla sınırlı Assignee.
 - v0.3: bilgi bankası (makale yönetimi, Requester araması, talebe çözüm makalesi bağlama, çözülmüş talepten makale oluşturma).
+- v0.4: kural tabanlı yönlendirme (RoutingRule yönetimi, yeni talepte otomatik kategori/öncelik) + basit SLA (DueDate, Overdue işareti).
 
 Sıradaki:
-- v0.4: kural tabanlı yönlendirme + basit SLA.
 - v0.5: dashboard + örnek veri.
 - v1.0: test, README ve demo.
