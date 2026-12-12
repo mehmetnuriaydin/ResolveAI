@@ -54,9 +54,9 @@
 Tamamlanan:
 - v0.1: domain model, güvenlik, talep akışı.
 - v0.2: talep detayı, yorumlar, iç notlar, WaitingForUser → InProgress, Agent'larla sınırlı Assignee.
+- v0.3: bilgi bankası (makale yönetimi, Requester araması, talebe çözüm makalesi bağlama, çözülmüş talepten makale oluşturma).
 
 Sıradaki:
-- v0.3: bilgi bankası (makale yönetimi, Requester araması, talebe çözüm makalesi bağlama).
 - v0.4: kural tabanlı yönlendirme + basit SLA.
 - v0.5: dashboard + örnek veri.
 - v1.0: test, README ve demo.
