@@ -1,0 +1,101 @@
+// Buttons, forms and pop-ups
+.btn:not(.toggle-btn),
+.mx-button:not(.toggle-btn) {
+    font-weight: 600;
+
+    &.btn-primary:hover {
+        box-shadow: 0 4px 12px rgb(34 195 166 / 30%);
+    }
+
+    &.btn-sm {
+        padding: 6px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+}
+
+.form-control {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:not([readonly], :disabled):focus,
+    &:focus-within {
+        box-shadow: 0 0 0 3px rgb(34 195 166 / 18%);
+    }
+}
+
+// Buttons below a data view form
+.mx-dataview-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .btn {
+        margin: 0;
+    }
+}
+
+// Pop-ups. No overflow: hidden here, drop-down menus must be able to leave the window.
+.mx-underlay {
+    background-color: rgb(15 27 61 / 55%);
+}
+
+.modal-dialog .modal-content {
+    border: 0;
+    border-radius: var(--rai-radius-card);
+    box-shadow: 0 24px 60px -12px rgb(15 27 61 / 35%);
+
+    .modal-header {
+        padding: 18px 24px;
+        border-radius: var(--rai-radius-card) var(--rai-radius-card) 0 0;
+
+        h2,
+        h4 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+    }
+
+    .modal-body,
+    .mx-dataview-controls {
+        border-radius: 0 0 var(--rai-radius-card) var(--rai-radius-card);
+    }
+}
+
+// Labels above the value (data view "Label width" = 0). Side labels were cut off in narrow forms.
+.form-vertical .form-group {
+    > .control-label {
+        display: block;
+        overflow: visible;
+        max-width: 100%;
+        margin-bottom: 6px;
+        white-space: normal;
+    }
+
+    > .form-control-static {
+        min-height: 0;
+        padding: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+// Two columns for long forms: text fields and other content use the full width
+@media (min-width: 992px) {
+    .rai-form-grid > .mx-dataview-content {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        column-gap: 24px;
+
+        > * {
+            grid-column: 1 / -1;
+        }
+
+        > .form-group:not(.mx-textbox, .mx-textarea) {
+            grid-column: auto;
+        }
+
+        > .btn {
+            justify-self: start;
+        }
+    }
+}

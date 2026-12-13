@@ -1,0 +1,141 @@
+// Sidebar and topbar of Atlas_Default.
+// The topbar spans the full width above the sidebar, so a navy "rail" on its left side
+// continues the sidebar upwards and carries the logo while the menu is open.
+.layout-atlas {
+    --rai-rail-width: 0px;
+
+    @media (min-width: 768px) {
+        --rai-rail-width: var(--navsidebar-width-closed);
+    }
+
+    &:has(.mx-scrollcontainer-open) {
+        --rai-rail-width: var(--navsidebar-width-open);
+    }
+
+    // Topbar
+    .region-topbar {
+        padding: 0;
+        box-shadow: 0 1px 2px rgb(15 27 61 / 6%), 0 4px 12px rgb(15 27 61 / 4%);
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: var(--rai-rail-width);
+            background: var(--rai-navy);
+            transition: width var(--navsidebar-animation-duration) var(--navsidebar-animation-function);
+        }
+
+        .mx-scrollcontainer-wrapper,
+        .mx-layoutgrid {
+            position: relative;
+        }
+
+        .mx-layoutgrid,
+        .row > [class*="col"] {
+            padding: 0;
+        }
+
+        .row {
+            margin: 0;
+        }
+
+        .topbar-content .toggle-btn {
+            display: flex;
+            flex: 0 0 40px;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            margin: 0 12px;
+            padding: 0;
+            color: var(--rai-navy);
+            border-radius: var(--rai-radius-control);
+
+            &:hover {
+                background: rgb(15 27 61 / 8%);
+            }
+
+            @media (min-width: 768px) {
+                color: #fff;
+
+                &:hover {
+                    background: var(--navigation-bg-hover);
+                }
+
+                &:focus-visible {
+                    outline-color: var(--rai-teal);
+                }
+            }
+        }
+
+        .navbar-brand {
+            flex: 1;
+            margin: 0 16px 0 0;
+
+            // Logo mark replaces the Atlas logo, the word mark is real text in Inter
+            .mx-name-staticImage1,
+            .mx-name-staticImage1 img {
+                content: url("./resources/brand/logo-mark.svg");
+                width: 30px;
+                height: 30px;
+                margin: 0;
+            }
+
+            .row {
+                flex-wrap: nowrap;
+            }
+
+            .row > [class*="col"]:first-child {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                &::after {
+                    content: "ResolveAI";
+                    color: var(--rai-navy);
+                    font-size: 18px;
+                    font-weight: 700;
+                    letter-spacing: -0.02em;
+                    transition: color var(--navsidebar-animation-duration);
+                }
+            }
+        }
+    }
+
+    &:has(.mx-scrollcontainer-open) .region-topbar {
+        .toggle-btn {
+            color: #fff;
+        }
+
+        .navbar-brand .row > [class*="col"]:first-child::after {
+            color: #fff;
+        }
+    }
+
+    // Sidebar
+    .region-sidebar > .mx-scrollcontainer-wrapper,
+    .mx-scrollcontainer.mx-scrollcontainer-open .region-sidebar > .mx-scrollcontainer-wrapper {
+        padding: 12px 8px;
+    }
+
+    .region-sidebar .mx-navigationtree .navbar-inner > ul > li > a {
+        margin: 0 0 4px;
+        font-weight: 500;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &:focus-visible {
+            outline-color: var(--rai-teal);
+            outline-offset: -2px;
+        }
+
+        &.active {
+            font-weight: 600;
+        }
+    }
+}
+
+// The app has one language (en_US): no language selector in the topbar
+.layout-atlas .region-topbar .mx-name-languageSelector1 {
+    display: none;
+}

@@ -6,12 +6,122 @@ $btn-bordered: false; // Default value false, set to true if you want this effec
 
 :root {
   /* Brand Colors */
-  --brand-primary: #264ae5;
-  --brand-success: #16aa16;
-  --brand-warning: #cd8501;
-  --brand-danger: #EA3337;
-  --brand-default: color-mix(in srgb, var(--brand-primary) 10%, #e7e7e9);
-  --gray: #B8BABF;
+  --brand-primary: #22C3A6;
+  --brand-success: #16A34A;
+  --brand-warning: #F5A623;
+  --brand-danger: #EF4444;
+  --brand-default: #E2E8F0;
+  --gray: #94A3B8;
+
+  /* ResolveAI brand tokens */
+  --rai-navy: #0F1B3D;
+  --rai-indigo: #1B2A58;
+  --rai-teal: #22C3A6;
+  --rai-teal-hover: #1DB197;
+  --rai-teal-text: #0B7A67;   // teal for text and links on light backgrounds (AA)
+  --rai-teal-ring: #0E9F87;   // teal for focus rings and input focus (3:1)
+  --rai-amber: #F5A623;
+  --rai-coral: #EF4444;
+  --rai-coral-strong: #DC2626; // filled danger buttons with white text (AA)
+  --rai-bg: #F4F6FB;
+  --rai-surface: #FFFFFF;
+  --rai-text: #0F1B3D;
+  --rai-text-muted: #64748B;   // secondary text on white
+  --rai-text-muted-bg: #56657C; // secondary text on --rai-bg (AA)
+  --rai-border: #E2E8F0;
+  --rai-radius-control: 12px;
+  --rai-radius-card: 16px;
+
+  /* Typography */
+  --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-color-default: var(--rai-text);
+  --font-color-detail: var(--rai-text-muted);
+  --font-color-header: var(--rai-text);
+  --font-size-h1: 30px;
+  --font-size-h2: 24px;
+  --font-size-h3: 18px;
+  --link-color: var(--rai-teal-text);
+  --link-hover-color: var(--rai-navy);
+
+  /* Surfaces */
+  --bg-color: var(--rai-bg);
+  --bg-color-secondary: var(--rai-surface);
+  --border-color-default: var(--rai-border);
+  --border-radius-s: 8px;
+  --border-radius-m: 12px;
+  --border-radius-l: 16px;
+  --border-radius-default: var(--rai-radius-control);
+  --shadow-color: rgb(15 27 61 / 8%);
+  --shadow-small: 0 1px 3px 0;
+  --shadow-medium: 0 6px 16px -2px;
+  --shadow-large: 0 16px 40px -8px;
+  --card-border-radius: var(--rai-radius-card);
+
+  /* Focus */
+  --focus-outline: 2px solid var(--rai-teal-ring);
+
+  /* Navigation */
+  --brand-logo-height: 30px;
+  --topbar-minimalheight: 60px;
+  --topbar-bg: var(--rai-surface);
+  --sidebar-bg: linear-gradient(180deg, var(--rai-navy) 0%, var(--rai-indigo) 100%);
+  --m-header-bg: var(--rai-surface);
+  --m-header-color: var(--rai-text);
+  --navigation-bg: transparent;
+  --navigation-bg-hover: rgb(255 255 255 / 10%);
+  --navigation-bg-active: var(--rai-teal);
+  --navigation-color: #C7D0E8;
+  --navigation-color-hover: #FFFFFF;
+  --navigation-color-active: var(--rai-navy);
+  --navsidebar-sub-bg-collapsed: var(--rai-indigo);
+  --navsidebar-width-closed: 64px;
+  --navsidebar-shadow: none;
+  --navsidebar-icon-height: 44px;
+
+  /* Buttons */
+  --btn-default-color: var(--rai-text);
+  --btn-default-border-color: #CBD5E1;
+  --btn-default-bg-hover: #EEF2F8;
+  --btn-default-bg-active: #E2E8F0;
+  --btn-primary-bg: var(--rai-teal);
+  --btn-primary-border-color: var(--rai-teal);
+  --btn-primary-color: var(--rai-navy);
+  --btn-primary-bg-hover: var(--rai-teal-hover);
+  --btn-primary-bg-active: var(--rai-teal-hover);
+  --btn-success-bg: #15803D;
+  --btn-success-border-color: #15803D;
+  --btn-success-bg-hover: #166534;
+  --btn-success-bg-active: #166534;
+  --btn-warning-bg: var(--rai-amber);
+  --btn-warning-border-color: var(--rai-amber);
+  --btn-warning-color: var(--rai-navy);
+  --btn-warning-bg-hover: #E39512;
+  --btn-warning-bg-active: #E39512;
+  --btn-danger-bg: var(--rai-coral-strong);
+  --btn-danger-border-color: var(--rai-coral-strong);
+  --btn-danger-bg-hover: #B91C1C;
+  --btn-danger-bg-active: #B91C1C;
+  --btn-info-bg: var(--rai-indigo);
+  --btn-info-border-color: var(--rai-indigo);
+  --btn-info-bg-hover: var(--rai-navy);
+  --btn-inverse-bg: var(--rai-navy);
+  --btn-inverse-border-color: var(--rai-navy);
+  --btn-inverse-bg-hover: var(--rai-indigo);
+
+  /* Inputs */
+  --form-label-weight: 500;
+  --form-input-border-radius: var(--rai-radius-control);
+  --form-input-padding-y: 10px;
+  --form-input-padding-x: 12px;
+  --form-input-border-color: #8492AB;
+  --form-input-border-focus-color: var(--rai-teal-ring);
+  --form-input-placeholder-color: var(--rai-text-muted);
+
+  /* Filled components that use white text */
+  --tabs-bg-active: var(--rai-indigo);
+  --tabs-lined-border-color: var(--rai-teal);
+  --label-primary-bg: var(--rai-teal-text);
+  --label-primary-border-color: var(--rai-teal-text);
 
 //   /* Hover Color Variants */
 //   --brand-default-hover: var(--brand-default-100);

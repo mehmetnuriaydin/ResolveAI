@@ -2,7 +2,7 @@
 <html>
     <head>
         <meta charset="utf-8" />
-        <title>Login</title>
+        <title>Sign in | ResolveAI</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
 
@@ -10,13 +10,28 @@
     </head>
 
     <body>
-        <div class="loginpage">
-            <div class="loginpage-left">
-                <div class="loginpage-image"></div>
+        <div class="loginpage rai-login">
+            <div class="rai-login-brand">
+                <div class="rai-login-logo">
+                    <img src="resources/brand/logo-mark.svg?{{cachebust}}" alt="" />
+                    <span>ResolveAI</span>
+                </div>
+                <div>
+                    <p class="rai-login-slogan">IT support, resolved.</p>
+                    <p class="rai-login-text">
+                        Open a ticket, follow its progress and find answers in the knowledge base, all in one place.
+                    </p>
+                </div>
+                <ul class="rai-login-points">
+                    <li>Automatic routing</li>
+                    <li>SLA tracking</li>
+                    <li>Knowledge base</li>
+                </ul>
             </div>
             <div class="loginpage-right">
                 <div class="loginpage-formwrapper">
                     <h2 id="loginHeader">Sign in</h2>
+                    <p class="rai-login-hint">Use your ResolveAI account to continue.</p>
                     <form id="loginForm" class="loginpage-form" autocomplete="off">
                         <div>
                             <div id="loginMessage" class="alert alert-danger"></div>
@@ -50,13 +65,10 @@
                                     <span class="glyphicon glyphicon-eye-close" id="passwordToggle"></span>
                                 </div>
                             </div>
-                            <button id="loginButton" type="submit" class="btn btn-success btn-lg">Sign in</button>
+                            <button id="loginButton" type="submit" class="btn btn-primary btn-lg">Sign in</button>
                         </div>
                     </form>
                 </div>
-            </div>
-            <div class="loginpage-logo">
-                <img src="logo.png" role="presentation" height="45" alt="" />
             </div>
         </div>
 

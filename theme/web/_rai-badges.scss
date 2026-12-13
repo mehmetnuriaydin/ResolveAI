@@ -1,0 +1,72 @@
+// Status and priority pills.
+// - Text widget: class "rai-badge" + dynamic class 'rai-badge--<value name>' (if/else expression)
+// - Data Grid 2: dynamic cell class 'rai-cell-badge rai-badge--<value name>' (if/else expression)
+// Modifier names equal the enumeration value names. All pairs have a contrast of at least 5:1.
+$rai-badges: (
+    "NewTicket": #dbeafe #1d4ed8,
+    "Assigned": #e0e7ff #4338ca,
+    "InProgress": #fef3c7 #92400e,
+    "WaitingForUser": #ede9fe #6d28d9,
+    "Resolved": #dcfce7 #166534,
+    "Closed": #e2e8f0 #475569,
+    "Critical": #fee2e2 #b91c1c,
+    "High": #ffedd5 #9a3412,
+    "Medium": #fef9c3 #854d0e,
+    "Low": #e2e8f0 #475569,
+    "overdue": #fee2e2 #b91c1c,
+    "internal": #fef3c7 #92400e
+);
+
+@each $name, $colors in $rai-badges {
+    .rai-badge--#{$name} {
+        --rai-badge-bg: #{nth($colors, 1)};
+        --rai-badge-color: #{nth($colors, 2)};
+    }
+}
+
+.rai-badge,
+.table .td.rai-cell-badge > .td-text {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 3px 10px;
+    color: var(--rai-badge-color, #475569);
+    border-radius: 999px;
+    background: var(--rai-badge-bg, #e2e8f0);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    white-space: nowrap;
+
+    &:empty {
+        display: none;
+    }
+}
+
+// Status and priority line above a ticket form
+.rai-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rai-border);
+
+    .rai-badge-label {
+        color: var(--rai-text-muted);
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .rai-badge + .rai-badge-label {
+        margin-left: 12px;
+    }
+
+    // Inside a page header, without separator line
+    &--plain {
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+}

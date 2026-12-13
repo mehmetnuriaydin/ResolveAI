@@ -1,0 +1,145 @@
+// Split sign-in page: gradient brand panel and form (markup in login.html)
+.loginpage.rai-login {
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--rai-surface);
+
+    .rai-login-brand {
+        position: relative;
+        display: flex;
+        overflow: hidden;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 24px;
+        color: #fff;
+        background: radial-gradient(circle at 88% 8%, rgb(34 195 166 / 38%), transparent 42%),
+            radial-gradient(circle at 8% 96%, rgb(245 166 35 / 20%), transparent 38%),
+            linear-gradient(160deg, var(--rai-navy), var(--rai-indigo));
+    }
+
+    .rai-login-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+
+        img {
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+    .rai-login-slogan {
+        margin: 20px 0 0;
+        color: #fff;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+    }
+
+    .rai-login-text,
+    .rai-login-points {
+        display: none;
+    }
+
+    .loginpage-right {
+        justify-content: center;
+        padding: 40px 24px;
+    }
+
+    .loginpage-formwrapper {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    #loginHeader {
+        margin: 0 0 4px;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+
+    .rai-login-hint {
+        margin: 0 0 28px;
+        color: var(--rai-text-muted);
+    }
+
+    .loginpage-form {
+        .form-group {
+            display: block;
+            margin: 0 0 18px;
+        }
+
+        .control-label {
+            display: block;
+            margin: 0 0 6px;
+            padding: 0;
+            text-align: left;
+        }
+
+        .inputwrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .glyphicon {
+            color: var(--rai-text-muted);
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+    }
+
+    @media (min-width: 992px) {
+        flex-direction: row;
+
+        .rai-login-brand {
+            flex: 1 1 50%;
+            padding: 48px 56px;
+        }
+
+        .loginpage-right {
+            flex: 1 1 50%;
+        }
+
+        .rai-login-slogan {
+            margin: 0;
+            font-size: clamp(40px, 4.2vw, 60px);
+        }
+
+        .rai-login-text {
+            display: block;
+            max-width: 440px;
+            margin: 20px 0 0;
+            color: #c7d0e8;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .rai-login-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            li {
+                padding: 8px 14px;
+                border: 1px solid rgb(255 255 255 / 20%);
+                border-radius: 999px;
+                background: rgb(255 255 255 / 8%);
+                font-size: 13px;
+                font-weight: 500;
+            }
+        }
+    }
+}

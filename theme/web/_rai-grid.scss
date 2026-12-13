@@ -1,0 +1,142 @@
+// Data Grid 2 and list views
+.widget-datagrid {
+    .widget-datagrid-content {
+        border: 1px solid var(--rai-border);
+        border-radius: 14px;
+    }
+
+    .widget-datagrid-top-bar,
+    .widget-datagrid-header {
+        margin-bottom: 16px;
+    }
+
+    .table .th {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--rai-border);
+        background-color: #f8fafc;
+
+        .column-header {
+            color: var(--rai-text-muted-bg);
+            font-size: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        .filter {
+            margin-top: 8px;
+        }
+
+        .filter .form-control,
+        .filter .filter-selector-button {
+            min-height: 36px;
+            padding-top: 6px;
+            padding-bottom: 6px;
+            font-size: 13px;
+        }
+
+        // Drop-down filters must not widen the fixed columns
+        .widget-dropdown-filter.form-control {
+            width: 120px;
+            min-width: 0;
+        }
+
+        // The placeholder of a text filter must not widen the column
+        .filter-container,
+        .filter-input {
+            min-width: 0;
+        }
+    }
+
+    .table .td {
+        padding: 14px 16px;
+        transition: background-color 0.12s ease;
+    }
+
+    .table .td p {
+        margin: 0;
+    }
+
+    .table .tr:hover > .td {
+        background-color: #f4f8fb;
+    }
+
+    .table .tr:last-child > .td {
+        border-bottom-width: 0;
+    }
+
+    // Main text column: takes the remaining width but never disappears.
+    // Set as dynamic cell class 'rai-col-main' on a column with width auto-fill.
+    .table .td.rai-col-main {
+        min-width: 240px;
+        font-weight: 600;
+
+        // Up to two lines, then an ellipsis
+        > .td-text {
+            display: -webkit-box;
+            white-space: normal;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+    }
+
+    // Long secondary text: class 'rai-col-text' on an auto-fit column
+    .table .td.rai-col-text {
+        max-width: 280px;
+        color: var(--rai-text-muted);
+
+        &.rai-col-text--wide {
+            max-width: 480px;
+        }
+    }
+
+    // Action column
+    .table .td .mx-link {
+        padding: 4px 6px;
+        border-radius: 8px;
+
+        &:hover {
+            background: #e6f7f3;
+        }
+    }
+
+    .pagination-bar {
+        margin: 12px 0 0;
+    }
+}
+
+// Comments and linked articles (class "rai-list")
+.rai-list.mx-listview > ul {
+    overflow: hidden;
+    border: 1px solid var(--rai-border);
+    border-radius: 14px;
+
+    &:empty,
+    &:has(> .mx-listview-empty) {
+        border: 0;
+    }
+
+    > li {
+        padding: 14px 16px;
+        border-top-color: var(--rai-border);
+
+        &:first-child {
+            border-top: 0;
+        }
+
+        &:last-child {
+            border-bottom: 0;
+        }
+
+        p {
+            margin: 6px 0 0;
+        }
+
+        .rai-badge {
+            margin-right: 8px;
+        }
+    }
+
+    > li.mx-listview-clickable:hover,
+    > li[role="button"]:hover {
+        background: #f4f8fb;
+    }
+}

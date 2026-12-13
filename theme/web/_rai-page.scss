@@ -1,0 +1,47 @@
+// Page titles and the description line below them (class "page-subtitle")
+.mx-title,
+.pageheader-title {
+    color: var(--rai-text);
+    font-size: var(--font-size-h1);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.mx-title:has(+ .page-subtitle) {
+    margin-bottom: 4px;
+}
+
+.page-subtitle {
+    margin: 0;
+    color: var(--rai-text-muted-bg);
+    font-size: 15px;
+}
+
+// Title block of detail pages without a layout grid
+.page-heading {
+    padding: var(--layout-spacing-top) var(--layout-spacing-right) 0 var(--layout-spacing-left);
+}
+
+// Brand colors are too light for text on white
+.text-primary {
+    color: var(--rai-teal-text) !important;
+}
+
+.text-warning {
+    color: #92400e !important;
+}
+
+.text-danger {
+    color: #b91c1c !important;
+}
+
+// Data view of a detail page without a layout grid, shown as a card
+.page-detail {
+    margin: 20px var(--layout-spacing-right) var(--layout-spacing-bottom) var(--layout-spacing-left);
+    padding: var(--card-padding);
+    border: 1px solid var(--rai-border);
+    border-radius: var(--rai-radius-card);
+    background: var(--rai-surface);
+    box-shadow: var(--shadow-small) var(--shadow-color);
+}

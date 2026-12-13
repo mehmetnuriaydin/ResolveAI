@@ -1,0 +1,166 @@
+// Detail page layout (see Ticket_RequesterDetail).
+// ticket-detail (data view) > ticket-detail-header, detail-grid (detail-stack + details card), detail-card ...
+.ticket-detail {
+    padding: var(--layout-spacing);
+
+    @media (max-width: 767px) {
+        padding: var(--m-layout-spacing);
+    }
+
+    > .mx-dataview-content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    > .mx-dataview-controls {
+        margin-top: 20px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+}
+
+.region-content > .mx-scrollcontainer-wrapper > .mx-placeholder > .ticket-detail:only-child {
+    flex-grow: 0;
+    height: auto;
+}
+
+.ticket-detail-title {
+    margin: 0 0 6px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+
+// "#22 · Hardware · Created 12/12/2026", empty parts disappear
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    color: var(--rai-text-muted-bg);
+    font-size: 15px;
+
+    > :empty {
+        display: none;
+    }
+
+    > :not(:first-child)::before {
+        content: "\00b7";
+        margin: 0 8px;
+    }
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+
+    @media (min-width: 992px) {
+        grid-template-columns: minmax(0, 1fr) 300px;
+    }
+}
+
+.detail-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-card {
+    padding: var(--card-padding);
+    border: 1px solid var(--rai-border);
+    border-radius: var(--rai-radius-card);
+    background: var(--rai-surface);
+    box-shadow: var(--shadow-small) var(--shadow-color);
+
+    // Green accent: the ticket has an answer
+    &--resolution {
+        border-left: 4px solid var(--rai-teal);
+    }
+
+    > .btn {
+        margin-top: 16px;
+    }
+
+    .rai-list > ul {
+        margin: 0;
+    }
+}
+
+.detail-card-title {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.detail-text {
+    margin: 0;
+    line-height: 1.65;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+
+    &:empty::after {
+        content: "No description.";
+        color: var(--rai-text-muted);
+    }
+}
+
+.detail-item {
+    & + & {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--rai-border);
+    }
+
+    .detail-label,
+    .detail-value {
+        display: block;
+    }
+
+    .detail-label {
+        margin-bottom: 2px;
+        color: var(--rai-text-muted);
+        font-size: 13px;
+    }
+
+    .detail-value {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+
+        &:empty::after {
+            content: "Not set";
+            color: var(--rai-text-muted);
+            font-weight: 400;
+        }
+    }
+}
+
+// Empty texts of list views. Mendix has no setting per list, so the default label is replaced here.
+@mixin rai-empty-text($text) {
+    > ul > .mx-listview-empty {
+        padding: 0;
+
+        label {
+            margin: 0;
+            font-size: 0;
+
+            &::after {
+                content: $text;
+                color: var(--rai-text-muted);
+                font-size: var(--font-size-default);
+                font-weight: 400;
+            }
+        }
+    }
+}
+
+.rai-list--articles {
+    @include rai-empty-text("No solution articles linked yet.");
+}
+
+.rai-list--comments {
+    @include rai-empty-text("No comments yet. Add one to reply to the support team.");
+}

@@ -51,6 +51,24 @@
   - Rol bazlı kullanıcı listeleri microflow veri kaynağıyla getirilir (DS_Account_Agents).
 - Demo kullanıcılar Administration.Account entity'siyle oluşturulmalı (System.User değil).
 
+## Tema ve UI kuralları
+- Tema dosyaları yalnızca `theme/web` altında. Atlas_Core ve diğer Marketplace modüllerinin dosyaları, `theme-cache` ve `deployment` değiştirilmez.
+- `custom-variables.scss`: sadece değişkenler (marka token'ları `--rai-*` ve Atlas değişkenleri). Kural veya `@font-face` yazma; dosya birden çok kez derlenir.
+- Kurallar `_rai-*.scss` partial'larında, `main.scss` içinden import edilir: fonts, layout (menü/üst bar), page (başlık), login, cards (dashboard), badges, grid, controls (buton/form/popup), detail (detay sayfası).
+- Renk kontrastı (WCAG AA): teal `#22C3A6` üzerinde beyaz yazı kullanma, lacivert `#0F1B3D` kullan. Beyaz zeminde teal yazı için `--rai-teal-text`, sayfa zemininde ikincil metin için `--rai-text-muted-bg`.
+- Widget'larda inline `style` yok; sınıf ve dinamik sınıf kullan.
+- Butonlar: ekranda tek ana eylem Primary (teal), diğerleri Default. Success stili kullanılmaz.
+- Sayfa başlığı: Title + `page-subtitle` sınıflı kısa açıklama (popup'larda yok). LayoutGrid olmayan detay sayfasında başlık `page-heading`, DataView `page-detail`.
+- Form etiketleri değerin üstünde: DataView Label width = 0 (yatay yerleşimde uzun etiketler kesiliyor). Uzun formda DataView sınıfı `rai-form-grid` (992px ve üstünde iki sütun).
+- Detay sayfası düzeni (örnek: Ticket_RequesterDetail, stiller `_rai-detail.scss`): DataView `ticket-detail` → `ticket-detail-header` (H1 nesnenin başlığı `ticket-detail-title`, gri satır `detail-meta`, rozetler `rai-badge-row rai-badge-row--plain`) → `detail-grid` (solda `detail-stack` içinde `detail-card`'lar, sağda dar "Details" kartı; mobilde tek sütun) → altta liste kartları. Details satırı: `detail-item` içinde `detail-label` + `detail-value`. Uzun metin: `detail-text`.
+- Liste boş durum metinleri CSS'tedir (`rai-list--articles`, `rai-list--comments`); ListView'da ayrı bir ayar yok. Çok dilliliğe geçilirse taşınmalı.
+- Rozetler: metinde `rai-badge` + dinamik sınıf `rai-badge--<enum değer adı>`; Data Grid 2'de `columnClass` ifadesiyle `rai-cell-badge rai-badge--<enum değer adı>`. Yeni Status/Priority değeri eklenince `_rai-badges.scss` ve sayfalardaki ifadeler güncellenir.
+- Data Grid 2: Title/Name sütunu Auto-fill + `'rai-col-main'`; uzun ikincil metin Auto-fit + `'rai-col-text'`; diğerleri Auto-fit + Min width "Set by content". Auto-fill sütununda Min width ayarı etkisizdir, alt sınır CSS'ten gelir.
+- Dashboard kartları: kapsayıcı `stat-grid`, kart `stat-card stat-card--<ad>`. Yorum ve bağlı makale listeleri: `rai-list`.
+- Grafik renkleri Custom layout / Custom series options JSON'undadır. Durum grafiğinin renk sırası DS_Dashboard_ByStatus'un öğe sırasına bağlıdır.
+- İkonlar: Atlas_Core.Atlas koleksiyonu. Üst bardaki dil seçici CSS ile gizlidir; ikinci dil eklenirse `_rai-layout.scss`'teki kural kaldırılır.
+- ped_check_errors SCSS'i denetlemez; tema değişikliğini Studio Pro'nun `sass` aracıyla geçici klasöre derleyerek kontrol et. Yeni tema dosyasından sonra kullanıcı F4 (Synchronize App Directory) yapar.
+
 ## Sıradaki işler
 Tamamlanan:
 - v0.1: domain model, güvenlik, talep akışı.

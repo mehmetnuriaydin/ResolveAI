@@ -1,3 +1,14 @@
 @import "custom-variables";
 @import "theme-dark";
 @import "theme-neutral";
+
+// ResolveAI styling (keep rules in these partials, variables in custom-variables.scss)
+@import "rai-fonts";
+@import "rai-layout";
+@import "rai-page";
+@import "rai-login";
+@import "rai-cards";
+@import "rai-badges";
+@import "rai-grid";
+@import "rai-controls";
+@import "rai-detail";
