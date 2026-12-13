@@ -4,7 +4,7 @@
 - ResolveAI: Mendix ile geliştirilen, AI destekli IT destek talebi yönetim uygulaması (portföy projesi).
 - Ortam: Mendix Studio Pro 11.12.9 LTS (macOS Beta), MacBook Pro M4, macOS 27.0.
 - Gerçek şirket verisi, şirket adı veya şirket sistemleri kullanılmaz. Sadece örnek veri.
-- Versiyon kontrol: kişisel GitHub private repo. Commit/push Studio Pro'dan, kullanıcı yapar.
+- Versiyon kontrol: public GitHub repo. Commit/push Studio Pro'dan, kullanıcı yapar.
 
 ## Studio Pro MCP bağlantısı
 - Sunucu: mendix-studio-pro, http://localhost:2121/mcp. Studio Pro açık değilse bağlantı yoktur.
